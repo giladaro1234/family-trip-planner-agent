@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import logging
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from ..config.settings import Settings, get_settings
@@ -67,7 +67,7 @@ class StructuredJsonFormatter(logging.Formatter):
                 extra_fields[key] = self._redactor.redact_data(value)
 
         payload: dict[str, Any] = {
-            "timestamp": datetime.fromtimestamp(record.created, tz=timezone.utc).isoformat(),
+            "timestamp": datetime.fromtimestamp(record.created, tz=UTC).isoformat(),
             "severity": record.levelname,
             "logger": record.name,
             "message": redacted_msg,

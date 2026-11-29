@@ -16,7 +16,7 @@ import re
 import sqlite3
 from collections import Counter
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -111,7 +111,7 @@ class PersistentFamilyMemoryStore:
         """Scrub PII and persist a family travel memory record."""
         redacted_summary = self._redactor.redact_text(summary).redacted_text
         redacted_facts = self._redactor.redact_data(structured_facts or {})
-        now_iso = datetime.now(tz=timezone.utc).isoformat()
+        now_iso = datetime.now(tz=UTC).isoformat()
 
         with self._connect() as conn:
             cursor = conn.execute(

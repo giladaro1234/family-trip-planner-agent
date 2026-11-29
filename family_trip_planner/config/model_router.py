@@ -13,19 +13,19 @@ Routes agent workloads to the most cost- and quality-appropriate Gemini model:
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 
 from .settings import Settings, get_settings
 
 
-class ModelTier(str, Enum):
+class ModelTier(StrEnum):
     """Supported Gemini model tiers."""
 
     FAST = "fast"
     REASONING = "reasoning"
 
 
-class TaskComplexity(str, Enum):
+class TaskComplexity(StrEnum):
     """Semantic task categories routed across model tiers."""
 
     INTAKE_AND_ROUTING = "intake_and_routing"

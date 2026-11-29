@@ -43,10 +43,6 @@ resource "google_secret_manager_secret" "session_db_url" {
 }
 
 resource "google_secret_manager_secret_version" "session_db_url_initial" {
-  secret = google_secret_manager_secret.session_db_url.id
-  secret_data = (
-    "postgresql+asyncpg://${google_sql_user.adk_user.name}:${random_password.db_password.result}"
-    "@/${google_sql_database.adk_sessions.name}"
-    "?host=/cloudsql/${google_sql_database_instance.adk_sessions.connection_name}"
-  )
+  secret      = google_secret_manager_secret.session_db_url.id
+  secret_data = "postgresql+asyncpg://${google_sql_user.adk_user.name}:${random_password.db_password.result}@/${google_sql_database.adk_sessions.name}?host=/cloudsql/${google_sql_database_instance.adk_sessions.connection_name}"
 }

@@ -129,7 +129,7 @@ class AsyncMemoryManager:
         if not self._queue.empty():
             try:
                 await self.drain(timeout_seconds=3.0)
-            except asyncio.TimeoutError:
+            except TimeoutError:
                 pass
         if self._worker_task and not self._worker_task.done():
             self._worker_task.cancel()
