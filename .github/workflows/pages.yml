@@ -1,0 +1,40 @@
+name: Deploy Interactive Front Page to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "family_trip_planner/web/static/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static front page artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: family_trip_planner/web/static
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

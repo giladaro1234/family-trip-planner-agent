@@ -1,4 +1,4 @@
-.PHONY: install dev-install lint test eval adk-web run tf-init tf-validate tf-plan verify-offline
+.PHONY: install dev-install lint test eval adk-web web run tf-init tf-validate tf-plan verify-offline
 
 install:
 	pip install -e .
@@ -19,6 +19,9 @@ eval:
 
 adk-web:
 	adk web --port 8000 .
+
+web:
+	python -m family_trip_planner.web.server
 
 run:
 	python -m family_trip_planner.runner

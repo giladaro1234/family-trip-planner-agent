@@ -1,5 +1,7 @@
 # Family Trip Planner Agent (Google ADK)
 
+**[Open Live Interactive Front Page →](https://giladaro1234.github.io/family-trip-planner-agent/)**
+
 A production-structured, multi-agent **Family Trip Planner** built with **Google Agent Development Kit (ADK)** for Python. It helps families organize both **local (domestic)** and **abroad (international)** trips by collecting participant counts (adults and kids), region, and travel dates—then searching major regional hotel booking sites (**Booking.com, Agoda, Hotels.com, and Expedia**), arranging results by **reviews and price** with a **direct booking link** on every option, and—when traveling abroad—searching **international round-trip family flights** in parallel and assembling combined family trip packages.
 
 > **Synthetic & Public Safe**: Built strictly as a self-contained open-source reference agent with hybrid live-API adapters (via Google Cloud Secret Manager) and a deterministic synthetic fallback catalog so CI, demos, and automated evaluations run cleanly anywhere without hardcoded credentials.

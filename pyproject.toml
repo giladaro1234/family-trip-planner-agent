@@ -16,6 +16,8 @@ keywords = ["google-adk", "ai-agents", "multi-agent", "travel-planner", "opentel
 dependencies = [
     "google-adk>=1.0.0",
     "google-genai>=1.0.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
     "pydantic>=2.7.0",
     "pydantic-settings>=2.3.0",
     "httpx>=0.27.0",
@@ -42,6 +44,7 @@ dev = [
 
 [project.scripts]
 family-trip-planner = "family_trip_planner.runner:cli_main"
+family-trip-web = "family_trip_planner.web.server:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["family_trip_planner"]
