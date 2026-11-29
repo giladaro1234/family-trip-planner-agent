@@ -1,0 +1,131 @@
+{
+  "dataset_version": "1.0.0",
+  "description": "Deterministic golden evaluation dataset for automated CI regression testing of Family Trip Planner tools, ranking monotonicity, direct-link validity, abroad flight integration, HITL confirmation, and safety guardrails.",
+  "cases": [
+    {
+      "case_id": "golden_local_galilee_balanced",
+      "trip_scope": "local",
+      "region": "Galilee",
+      "origin_city": null,
+      "check_in_date": "2027-07-10",
+      "check_out_date": "2027-07-14",
+      "adults": 2,
+      "kids": 2,
+      "kids_ages": [5, 9],
+      "ranking_strategy": "balanced_review_price",
+      "expected_nights": 4,
+      "expected_sites_subset": ["Booking.com", "Agoda", "Hotels.com", "Expedia"],
+      "expect_flights": false,
+      "min_hotel_results": 6
+    },
+    {
+      "case_id": "golden_local_eilat_lowest_price",
+      "trip_scope": "local",
+      "region": "Eilat",
+      "origin_city": null,
+      "check_in_date": "2027-09-01",
+      "check_out_date": "2027-09-04",
+      "adults": 2,
+      "kids": 1,
+      "kids_ages": [7],
+      "ranking_strategy": "lowest_price",
+      "expected_nights": 3,
+      "expected_sites_subset": ["Booking.com", "Agoda", "Hotels.com", "Expedia"],
+      "expect_flights": false,
+      "min_hotel_results": 6
+    },
+    {
+      "case_id": "golden_local_lake_tahoe_highest_reviews",
+      "trip_scope": "local",
+      "region": "Lake Tahoe",
+      "origin_city": null,
+      "check_in_date": "2027-06-15",
+      "check_out_date": "2027-06-20",
+      "adults": 2,
+      "kids": 3,
+      "kids_ages": [3, 8, 12],
+      "ranking_strategy": "highest_reviews",
+      "expected_nights": 5,
+      "expected_sites_subset": ["Booking.com", "Agoda", "Hotels.com", "Expedia"],
+      "expect_flights": false,
+      "min_hotel_results": 6
+    },
+    {
+      "case_id": "golden_abroad_rome_from_tlv",
+      "trip_scope": "abroad",
+      "region": "Rome, Italy",
+      "origin_city": "TLV",
+      "check_in_date": "2027-08-01",
+      "check_out_date": "2027-08-06",
+      "adults": 2,
+      "kids": 2,
+      "kids_ages": [6, 11],
+      "ranking_strategy": "balanced_review_price",
+      "expected_nights": 5,
+      "expected_sites_subset": ["Booking.com", "Agoda", "Hotels.com", "Expedia"],
+      "expect_flights": true,
+      "expected_origin_iata": "TLV",
+      "expected_dest_iata": "FCO",
+      "min_hotel_results": 6,
+      "min_flight_results": 3
+    },
+    {
+      "case_id": "golden_abroad_tokyo_from_jfk",
+      "trip_scope": "abroad",
+      "region": "Tokyo, Japan",
+      "origin_city": "New York",
+      "check_in_date": "2027-10-10",
+      "check_out_date": "2027-10-17",
+      "adults": 2,
+      "kids": 1,
+      "kids_ages": [1],
+      "ranking_strategy": "balanced_review_price",
+      "expected_nights": 7,
+      "expected_sites_subset": ["Booking.com", "Agoda", "Hotels.com", "Expedia"],
+      "expect_flights": true,
+      "expected_origin_iata": "JFK",
+      "expected_dest_iata": "HND",
+      "min_hotel_results": 6,
+      "min_flight_results": 3
+    }
+  ],
+  "negative_cases": [
+    {
+      "case_id": "error_abroad_missing_origin",
+      "args": {
+        "trip_scope": "abroad",
+        "region": "Paris",
+        "check_in_date": "2027-07-01",
+        "check_out_date": "2027-07-05",
+        "adults": 2,
+        "kids": 1
+      },
+      "expected_error_code": "INVALID_TRIP_REQUIREMENTS"
+    },
+    {
+      "case_id": "error_checkout_before_checkin",
+      "args": {
+        "trip_scope": "local",
+        "region": "Galilee",
+        "check_in_date": "2027-07-10",
+        "check_out_date": "2027-07-08",
+        "adults": 2,
+        "kids": 2
+      },
+      "expected_error_code": "INVALID_TRIP_REQUIREMENTS"
+    },
+    {
+      "case_id": "error_kids_ages_length_mismatch",
+      "args": {
+        "trip_scope": "local",
+        "region": "Eilat",
+        "check_in_date": "2027-07-10",
+        "check_out_date": "2027-07-14",
+        "adults": 2,
+        "kids": 2,
+        "kids_ages": [5]
+      },
+      "expected_error_code": "INVALID_TRIP_REQUIREMENTS"
+    }
+  ]
+}

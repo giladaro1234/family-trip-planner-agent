@@ -1,0 +1,35 @@
+# Secrets & credentials (NEVER commit)
+.env
+.env.*
+!.env.example
+*.json.key
+*credentials*.json
+*service-account*.json
+terraform.tfvars
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Python build & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Local SQLite databases & runtime artifacts
+data/
+*.db
+*.sqlite
+*.sqlite3
+.adk/
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/
