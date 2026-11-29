@@ -28,7 +28,7 @@ COMPACTION_PROMPT_TEMPLATE = (
 
 def build_adk_compaction_config(settings: Settings | None = None):
     """Build ADK's native ``EventsCompactionConfig`` with ``LlmEventSummarizer``."""
-    from google.adk.apps import EventsCompactionConfig
+    from google.adk.apps.app import EventsCompactionConfig
     from google.adk.apps.llm_event_summarizer import LlmEventSummarizer
     from google.adk.models.google_llm import Gemini
 
